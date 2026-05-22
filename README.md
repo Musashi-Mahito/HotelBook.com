@@ -56,7 +56,7 @@ This is a MERN (MongoDB, Express, React, Node.js) project for a Hotel Booking Sy
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/thepriyansh01/HotelBook.com.git
+git clone https://github.com/Musashi-Mahito/HotelBook.com.git
 ```
 
 2. Install dependencies for the server-side:
