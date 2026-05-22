@@ -45,23 +45,35 @@ The project is structured into three main directories, decoupling the server-sid
 
 ```mermaid
 graph TD
-    subgraph Client App (Port 3000)
-        A[Client Webpage] -->|axios| B(API Calls)
+
+    subgraph ClientApp
+        A[Client Webpage]
+        B[API Calls]
+        A --> B
     end
 
-    subgraph Admin App (Port 3001)
-        C[Admin Dashboard] -->|axios| D(API Calls)
+    subgraph AdminApp
+        C[Admin Dashboard]
+        D[API Calls]
+        C --> D
     end
 
-    subgraph Express Backend (Port 8080)
-        E[API Router] -->|Controllers| F[Service Layer]
-        F -->|Mongoose| G[(MongoDB Database)]
+    subgraph ExpressBackend
+        E[API Router]
+        F[Service Layer]
+        G[MongoDB]
+
+        E --> F
+        F --> G
     end
 
-    B -->|REST API| E
-    D -->|REST API| E
-    C -->|Direct REST Upload| H[Cloudinary API]
-    H -->|Returns URLs| C
+    B --> E
+    D --> E
+
+    H[Cloudinary API]
+
+    C --> H
+    H --> C
 ```
 
 ### Folder Structure Overview
